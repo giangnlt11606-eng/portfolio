@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Portfolio, Nguyen Le Thuy Giang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap">
+<style>
+/* Slide one. --u is 1% of the width of your Figma frame, so every size below is a Figma percentage. */
+:root{color-scheme:light;--u:min(1vw,2svh);--blue:#4872b8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;overflow-x:clip}
+.slide{position:relative;height:100svh;min-height:300px;overflow:clip;background:radial-gradient(circle at 54% 50%,#ffe89a 0,#fff0bd 20%,#fff 52%)}
+.star{position:absolute;pointer-events:none}
+.orange{width:calc(var(--u)*43.5);right:calc(var(--u)*-16);top:calc(var(--u)*-9)}
+.blue{width:calc(var(--u)*44.6);left:calc(var(--u)*-14.5);bottom:calc(var(--u)*-9.6)}
+.orange{transform-origin:50.3% 45.1%;animation:spin 24s linear infinite}
+.blue{transform-origin:52.9% 55.3%;animation:spin 30s linear infinite reverse}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.star{animation:none}}
+.box{position:absolute;left:50%;top:50%;width:calc(var(--u)*100);height:calc(var(--u)*50);translate:-50% -50%}
+h1{margin:0;position:absolute;left:55.4%;top:42%;width:41.3%}
+h1 img{display:block;width:100%}
+#rig{--w:calc(var(--u)*39.4);position:absolute;left:38.7%;top:57.8%;width:var(--w);height:calc(var(--w)*1.2254);translate:-50% -50%;pointer-events:none}
+#art{position:absolute;left:0;top:0;width:1655px;height:2028px;transform-origin:0 0}
+#art img{position:absolute;left:0;top:0;user-select:none;-webkit-user-drag:none}
+#art .ball{width:188px;height:188px;margin:-94px 0 0 -94px}
+#machine{position:absolute;left:21%;top:12%;width:58%;height:72%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:24% 24% 8% 8%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#machine[aria-disabled=true]{cursor:default}
+:focus-visible{outline:4px solid var(--blue);outline-offset:4px}
+html:not(.keys) :focus-visible{outline:none}
+/* Slide two: lettering leaves, machine moves left, the gumball grows on the right and bursts */
+h1{transition:opacity .5s,transform .7s}
+#rig{transition:left 1.1s cubic-bezier(.5,0,.2,1),top 1.1s cubic-bezier(.5,0,.2,1),scale 1.1s cubic-bezier(.5,0,.2,1)}
+.two h1{opacity:0;transform:translateX(12%)}
+.two #rig{left:19.5%}
+.big,.splat{position:absolute;translate:-50% -50%;visibility:hidden;pointer-events:none}
+.big{left:71.6%;top:52%;width:calc(var(--u)*20.3)}
+.splat{left:70.3%;top:53%;width:calc(var(--u)*45);aspect-ratio:962/874}
+.splat img{position:absolute;inset:0;width:100%;height:100%}
+.info{opacity:0;transition:opacity .5s}
+.show{visibility:visible}
+.read .info{opacity:1}
+/* the contact details can be clicked */
+.splat a,.splat button{position:absolute;border-radius:8px}.read a,.read button{pointer-events:auto}
+.splat button{left:14%;height:11.6%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transition:background .2s}
+.splat button:hover{background:#deaa5440}
+.drop{position:absolute;left:71.6%;top:52%;width:calc(var(--u)*var(--d));aspect-ratio:1;border-radius:50%;background:var(--fill);border:calc(var(--u)*.25) solid var(--line);translate:-50% -50%;opacity:0;pointer-events:none}
+.pill{position:absolute;left:19.5%;bottom:0;translate:-50% 0;min-height:44px;padding:0 1.6em;border:0;border-radius:99px;background:var(--blue);color:#fff;font:600 max(18px,calc(var(--u)*1.7))/1 Fredoka,'Arial Rounded MT Bold',sans-serif;letter-spacing:.06em;cursor:pointer}
+.pill:hover{background:#355c9f}
+.pill[hidden]{display:none}
+#none{position:absolute;left:50%;top:39%;translate:-50% -50%;margin:0;text-align:center;color:var(--blue);font-size:calc(var(--w)*.075);line-height:1.1;opacity:0;transition:opacity .4s}
+#none.on{opacity:1}
+/* small pulsing help above the machine, shown when nobody has clicked for a while */
+#hint{position:absolute;left:38.7%;top:12%;margin:0;translate:-50% -50%;white-space:nowrap;pointer-events:none;color:var(--blue);font:600 max(17px,calc(var(--u)*1.7))/1.2 Fredoka,'Arial Rounded MT Bold',sans-serif;opacity:0;transition:opacity .6s}
+.two #hint{left:19.5%}
+#hint.on{opacity:1;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1);opacity:.55}}
+@media(prefers-reduced-motion:reduce){#hint.on{animation:none}}
+/* Choose color: machine in the middle, title and colour bar under it */
+.choose h1{opacity:0;transform:translateX(12%)}
+.choose #rig{left:50%;top:41%}
+.choose #machine{cursor:default}
+#picker{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;pointer-events:none}
+.choose #picker:not(.off){visibility:visible;opacity:1;pointer-events:auto}
+#title{position:absolute;left:50%;top:79%;width:calc(var(--u)*32.4);translate:-50% -50%}
+#bar{position:absolute;left:50%;top:91.5%;width:calc(var(--u)*23);aspect-ratio:925/326;translate:-50% -50%}
+#bar img{display:block;width:100%}
+#bar button{position:absolute;width:15%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;translate:-50% -50%;cursor:pointer;touch-action:manipulation;transition:box-shadow .15s}
+#bar button:hover{box-shadow:0 0 0 calc(var(--u)*.35) var(--c)}
+#onward{left:80.5%;bottom:4.5%}
+/* My old projects: three cards. All sizes use --k, 1% of the Figma frame width */
+#slide2{position:fixed;inset:0;visibility:hidden;transform:translateX(100%);transition:transform .7s cubic-bezier(.5,0,.2,1),visibility .7s;background:#313131 url(img/dots.png) center/calc(var(--k)*100) auto;--k:var(--u);--ax:27%;--ay:47.7%;--mx:51.3%;--my:50%;--tx:74.3%;--ty:51.6%}
+#slide2.on{visibility:visible;transform:none}
+#slide2 .pill{left:max(16px,2vw);top:max(16px,2vw);bottom:auto;translate:none}
+#cards{position:absolute;left:50%;top:50%;width:calc(var(--u)*100);height:calc(var(--u)*50);translate:-50% -50%}
+.card{position:absolute;width:calc(var(--k)*24.4);height:calc(var(--k)*34.5);transition:scale .35s cubic-bezier(.3,1.6,.5,1),opacity .3s,visibility .3s;translate:-50% -50%;padding:0;border:0;border-radius:calc(var(--k)*2.5);cursor:pointer;touch-action:manipulation}
+.card img{position:absolute;left:50%;top:50%;width:calc(var(--k)*19.5);translate:-50% -50%} /* the same width for all three titles */
+.card:hover,.card:focus-visible{scale:1.12;z-index:1}
+#art-card{left:var(--ax);top:var(--ay);rotate:-10deg;background:radial-gradient(circle farthest-corner,#feee8b 0,#fcef93 14%,#f7f19d 27.9%,#f1f3a9 41.9%,#ebf6b6 55.9%,#e0facb 69.8%,#d8fedc 83.8%,#d5ffe2 97.8%)}
+#merchs-card{left:var(--mx);top:var(--my);background:radial-gradient(circle farthest-corner,#fffad4 0,#fff2d5 14%,#ffe5d6 27.9%,#ffd7d8 41.9%,#ffc8d9 55.9%,#ffbcdb 69.8%,#ffb5db 83.8%)}
+#tarot-card{left:var(--tx);top:var(--ty);rotate:7deg;background:radial-gradient(circle farthest-corner,#b3ffc0 0,#bcfac5 14%,#c7f2cd 27.9%,#d5ead7 41.9%,#e4e1e0 55.9%,#f1d9e9 69.8%,#fcd2f0 83.8%,#ffd0f2 97.8%)}
+/* the blue star sits at the bottom left corner of the card you point at */
+#buddy{position:absolute;z-index:2;width:calc(var(--k)*16);translate:-50% -50%;pointer-events:none;left:calc(var(--ax) - var(--k)*11);top:calc(var(--ay) + var(--k)*15.5);rotate:-18deg;transition:left .6s cubic-bezier(.4,0,.2,1.15),top .6s cubic-bezier(.4,0,.2,1.15),rotate .6s,opacity .3s,visibility .3s}
+#buddy.merchs{left:var(--mx);top:calc(var(--my) + var(--k)*17.6);rotate:54deg}
+#buddy.tarot{left:calc(var(--tx) - var(--k)*4.2);top:calc(var(--ty) + var(--k)*17.3);rotate:126deg}
+.sparkle{position:absolute;z-index:2;width:calc(var(--k)*3.8);translate:-50% -50%;pointer-events:none;animation:twirl 9s linear infinite;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1)}
+.sparkle.l{left:11.7%;top:58.2%}.sparkle.r{left:90.4%;top:18.7%;animation-duration:12s;animation-direction:reverse}
+@keyframes twirl{to{transform:rotate(1turn)}}
+/* The page a card opens: a sheet folded in half. .a is the half that flips open, its back (.cover) looks like the card */
+.card,#buddy{opacity:1}
+.page{position:absolute;left:51%;top:51.7%;width:calc(var(--k)*73.5);translate:-50% -50%;visibility:hidden;--r:calc(var(--k)*2.5)}
+.page.show{visibility:visible}
+/* 3D only while the paper moves; an open page is plain and flat */
+.turning{perspective:calc(var(--k)*150)}
+.turning .sheet,.turning .half{transform-style:preserve-3d}
+.sheet{display:flex;transform-origin:75% 50%}
+.half{position:relative;width:50%;aspect-ratio:1}
+.half>.phone{display:none}
+.half>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left;backface-visibility:hidden}
+.page:not(.turning) .half>img{backface-visibility:visible}.page:not(.turning) .cover{display:none}
+.a>img{border-radius:var(--r) 0 0 var(--r)}.b>img{border-radius:0 var(--r) var(--r) 0} /* rounded like the cards, square along the fold */
+.a{transform-origin:100% 50%}
+.b>img{left:-1px;width:calc(100% + 1px);object-position:right}
+.cover{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg) translateZ(1px)}
+.cover img{position:absolute;left:10%;top:50%;width:80%;translate:0 -50%}
+.open .card,.open #buddy{opacity:0;visibility:hidden}
+.card.out{opacity:0;visibility:hidden;transition:none}
+.open .sparkle.l{left:11.5%;top:11.2%}.open .sparkle.r{left:92.5%;top:88.8%}.open.page-merchs .sparkle.l{left:11.2%;top:62.4%}.open.page-merchs .sparkle.r{left:89.7%;top:23%}.open.page-tarot .sparkle.l{left:9.2%;top:69%}.open.page-tarot .sparkle.r{left:91.3%;top:28%}
+#slide2:not(.on) .sparkle{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#slide2,.card,#buddy{transition:none}.sparkle{animation:none;transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* phones and tall windows: lettering above, machine below */
+@media(max-aspect-ratio:1/1){
+ :root{--u:min(1.7vw,1.15svh)}
+ .box{width:100vw;height:100svh}
+ h1{left:50%;top:9svh;width:min(80vw,62svh);translate:-50% 0}
+ #rig{--w:min(118vw,52svh);left:50%;top:58%}
+ .two #rig{left:50%;top:25%;scale:.6}
+ .big,.drop{left:50%;top:70%}.big{width:42vw}
+ .splat{left:55%;top:71%;width:min(118vw,56svh)}
+ #onward{left:auto;right:16px;bottom:auto;top:16px}
+ #hint{left:50%;top:28svh}.two #hint{left:50%;top:42svh}
+ .choose #rig{left:50%;top:41%}
+ #title{top:75%;width:82vw}#bar{top:86%;width:min(82vw,46svh)}
+ .pill{left:16px;top:16px;bottom:auto;translate:none}
+ #slide2{--k:min(1.9vw,.9svh);--ax:34%;--ay:28%;--mx:65%;--my:52%;--tx:38%;--ty:77%;background-size:auto 60svh}
+ #cards{width:100vw;height:100svh}
+ #buddy.merchs{left:calc(var(--mx) + var(--k)*8);top:calc(var(--my) + var(--k)*13)}
+ .sparkle{width:calc(var(--k)*5)}.sparkle.l{left:12%;top:55%}.sparkle.r{left:86%;top:17%}
+ .open.open .sparkle.l,.open.page-merchs .sparkle.l,.open.page-tarot .sparkle.l{left:86%;top:5%}.open.open .sparkle.r,.open.page-merchs .sparkle.r,.open.page-tarot .sparkle.r{left:88%;top:97%}
+ /* the two halves stacked, so the text stays readable; the sheet opens upwards */
+ .page{left:50%;top:calc(50% + 28px);width:min(88vw,50svh - 48px)}
+ .a>img{border-radius:var(--r) var(--r) 0 0}.b>img{border-radius:0 0 var(--r) var(--r)}
+ .sheet{flex-direction:column;transform-origin:50% 75%}.half{width:100%}.a{transform-origin:50% 100%}
+ .half>.phone{display:block}.half>.wide{display:none}
+ .b>img{left:0;width:100%}.cover{transform:rotateX(180deg) translateZ(1px)}
+ .slide{background:radial-gradient(circle at 50% 55%,#ffe89a 0,#fff0bd 24%,#fff 60%)}
+}
+</style></head>
+<body>
+<section class="slide" id="slide1">
+ <img class="star orange" src="img/star-orange.png" alt=""><img class="star blue" src="img/star-blue.png" alt="">
+ <div class="box">
+  <h1><img src="img/portfolio.png" alt="Portfolio. S4148809, Nguyen Le Thuy Giang"></h1>
+  <div id="rig">
+   <div id="art"><img src="img/machine.png" alt=""><img id="knob" src="img/button.png" alt=""><img src="img/glass.png" alt=""><div id="balls"><img class="ball" id="yellow" src="img/gumball_yellow.png" alt=""><img class="ball" id="green" src="img/gumball_green.png" alt=""><img class="ball" id="blue" src="img/gumball_blue.png" alt=""><img class="ball" id="purple" src="img/gumball_purple.png" alt=""><img class="ball" id="red" src="img/gumball_red.png" alt=""></div><div id="out"></div></div>
+
+   <button id="machine" type="button" aria-label="Turn the gumball machine"></button>
+   <p id="none" aria-hidden="true">No more<br>gumball</p>
+  </div>
+  <i class="drop" style="--d:2.6"></i><i class="drop" style="--d:1.6"></i><i class="drop" style="--d:2.1"></i><i class="drop" style="--d:1.3"></i><i class="drop" style="--d:2.4"></i><i class="drop" style="--d:1.7"></i><i class="drop" style="--d:2"></i><i class="drop" style="--d:1.4"></i><i class="drop" style="--d:2.3"></i>
+  <img class="big" id="big-blue" src="img/big_blue.png" alt="">
+  <img class="big" id="big-purple" src="img/big_purple.png" alt="">
+  <img class="big" id="big-green" src="img/big_green.png" alt="">
+  <img class="big" id="big-red" src="img/big_red.png" alt="">
+  <img class="big" id="big-yellow" src="img/big_yellow.png" alt="">
+  <div class="splat" id="splat-blue"><img src="img/explode_blue.png" alt=""><img class="info" src="img/info_blue.png" alt="About me: I am a freelance Graphic Designer named Thuy Giang with a passion for visual storytelling, illustration, and creative expression. Alongside my design practice, I also offer Tarot readings. I enjoy exploring different creative approaches, experimenting with visual styles, and turning concepts into distinctive designs."></div>
+  <div class="splat" id="splat-purple"><img src="img/explode_purple.png" alt=""><img class="info" src="img/info_purple.png" alt="Project experience: 1-9/2025, Nocturne project, worked as the designer and artist design merchs. 6-11/2026, Gimgroots project, worked as the leader, designer and artist design merchs."></div>
+  <div class="splat" id="splat-green"><img src="img/explode_green.png" alt=""><img class="info" src="img/info_green.png" alt="Softwares: Adobe Illustrator, Procreate, Adobe Photoshop, Visual Studio Code, Adobe After Effects."></div>
+  <div class="splat" id="splat-red"><img src="img/explode_red.png" alt=""><img class="info" src="img/info_red.png" alt="Contact"><a href="mailto:giang.nlt11606@gmail.com" aria-label="Email giang.nlt11606@gmail.com" style="left:20%;top:29.5%;width:55%;height:12%"></a><a href="tel:0906296606" aria-label="Call 0906296606" style="left:20%;top:47%;width:34%;height:7.5%"></a><a href="https://www.facebook.com/tra.dau.mat.ong?locale=vi_VN" target="_blank" rel="noopener" aria-label="Facebook: tra.dau.mat.ong" style="left:20%;top:59.5%;width:59%;height:19%"></a></div>
+  <div class="splat" id="splat-yellow"><img src="img/explode_yellow.png" alt=""><img class="info" src="img/info_yellow.png" alt="Table of content"><button type="button" data-card="art-card" aria-label="1. Art commissions" style="top:36.4%;width:62%"></button><button type="button" data-card="merchs-card" aria-label="2. Merchs" style="top:48%;width:34%"></button><button type="button" data-card="tarot-card" aria-label="3. Tarot reading" style="top:59.6%;width:54.5%"></button></div>
+  <div id="picker" role="group" aria-label="Choose color"><img id="title" src="img/choose_title.png" alt="Choose color"><div id="bar"><img src="img/choose_bar.png" alt=""><button type="button" data-c="green" aria-label="green: Softwares" style="--c:#93e560;left:15.2%;top:50.3%"></button><button type="button" data-c="purple" aria-label="purple: Project experience" style="--c:#877fd1;left:31.8%;top:49.7%"></button><button type="button" data-c="red" aria-label="red: Contact" style="--c:#cb6d7a;left:49.8%;top:49.1%"></button><button type="button" data-c="blue" aria-label="blue: About me" style="--c:#3dd6fa;left:68.1%;top:48.8%"></button><button type="button" data-c="yellow" aria-label="yellow: Table of content" style="--c:#deaa54;left:85.9%;top:48.8%"></button></div><button class="pill" id="onward" type="button">NEXT</button></div>
+  <button class="pill" id="back" type="button" hidden>BACK</button><button class="pill" id="next" type="button" hidden>NEXT</button>
+  <p id="hint" aria-hidden="true">Click the gumball machine</p>
+  <p class="sr" id="say" aria-live="polite"></p>
+ </div>
+</section>
+<section class="slide" id="slide2" aria-label="My old projects" inert>
+ <div id="cards">
+  <button class="card" id="art-card" type="button" data-star="" data-page="page-art"><img src="img/title_art.png" alt="Art commission"></button>
+  <button class="card" id="merchs-card" type="button" data-star="merchs" data-page="page-merchs"><img src="img/title_merchs.png" alt="Merchs"></button>
+  <button class="card" id="tarot-card" type="button" data-star="tarot" data-page="page-tarot"><img src="img/title_tarot.png" alt="Tarot reading"></button>
+  <div class="page" id="page-art"><div class="sheet">
+   <div class="half a"><img src="img/page_art.jpg" alt="Art commission prices. Head: 10$ full color, 7$ base color. Half-body: 20$ full color, 10$ base color. Full-body: 50$ full color, 40$ base color. Background: plus 10-50$, depends. Chibi: 5$ full color, 2$ base color."><div class="cover"><img src="img/title_art.png" alt=""></div></div>
+   <div class="half b"><img src="img/page_art.jpg" alt="Some of my old commissions 2D arts: five illustrations."></div>
+  </div></div>
+  <div class="page" id="page-merchs"><div class="sheet">
+   <div class="half a"><img class="wide" src="img/page_merchs.jpg" alt="My merchs: bandana, keyrings, sticker, cards and hand fan."><img class="phone" src="img/page_merchs_top.jpg" alt="My merchs: bandana, keyrings and sticker."><div class="cover"><img src="img/title_merchs.png" alt=""></div></div>
+   <div class="half b"><img class="wide" src="img/page_merchs.jpg" alt=""><img class="phone" src="img/page_merchs_bottom.jpg" alt="Cards and hand fan."></div>
+  </div></div>
+  <div class="page" id="page-tarot"><div class="sheet">
+   <div class="half a"><img class="wide" src="img/page_tarot.jpg" alt="Tarot reading. A photo of me reading cards. Card types: Sakura card and Tarot card."><img class="phone" src="img/page_tarot_top.jpg" alt="Tarot reading. A photo of me reading cards. Price: 1 yes/no question 2$, 1 normal question 3$, 30 minutes 7$, 45 minutes 10$."><div class="cover"><img src="img/title_tarot.png" alt=""></div></div>
+   <div class="half b"><img class="wide" src="img/page_tarot.jpg" alt="Price: 1 yes/no question 2$, 1 normal question 3$, 30 minutes 7$, 45 minutes 10$."><img class="phone" src="img/page_tarot_bottom.jpg" alt="Card types: Sakura card and Tarot card."></div>
+  </div></div>
+  <img class="sparkle l" src="img/sparkle.png" alt=""><img class="sparkle r" src="img/sparkle.png" alt="">
+  <img id="buddy" src="img/star-dotted.png" alt="">
+ </div>
+ <button class="pill" id="back2" type="button">BACK</button></section>
+<script>
+{
+const $=i=>document.getElementById(i),rig=$('rig'),art=$('art'),machine=$('machine'),slide=$('slide1'),back=$('back'),next=$('next'),none=$('none'),picker=$('picker');
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),tall=matchMedia('(max-aspect-ratio:1/1)');
+const wait=ms=>new Promise(r=>setTimeout(r,calm.matches?0:ms));
+const move=(el,frames,o)=>calm.matches?null:el.animate(frames,o);
+// Everything inside #art is positioned in the pixels of your 1655 x 2028 drawing.
+const fit=()=>art.style.transform=`scale(${rig.offsetWidth/1655})`;
+const sizer=new ResizeObserver(fit);sizer.observe(rig);fit();
+
+// start positions copied from the Figma frame
+const START=[['yellow',654,994],['green',777,907],['blue',906,900],['red',820,1050],['purple',985,1044]];
+const R=94,CX=827,CY=789,A=462-R,B=384-R,FLOOR=1146-R;
+let balls=[],spin=false,busy=true,quiet=0,running=false,last=0,acc=0;
+const at=(x,y,s=1,r=0)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+const place=b=>b.el.style.transform=at(b.x,b.y,1,b.a);
+const step=()=>{
+ for(const b of balls){
+  const dx=b.x-CX,dy=b.y-CY;
+  if(spin){const o=.06*b.pace;b.vx+=(-dy*o-b.vx)*.07;b.vy+=(dx*o-b.vy)*.07}
+  else{b.vy+=.22;b.vx*=.995;b.vy*=.995}
+  b.x+=b.vx;b.y+=b.vy;b.a+=b.vx*.3}
+ for(let n=0;n<3;n++){
+  for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+   const p=balls[i],q=balls[j],dx=q.x-p.x||.01,dy=q.y-p.y,d=Math.hypot(dx,dy),o=2*R-d;
+   if(o>0){const nx=dx/d,ny=dy/d,v=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;p.x-=nx*o/2;p.y-=ny*o/2;q.x+=nx*o/2;q.y+=ny*o/2;
+    if(v<0){const k=v*.7;p.vx+=k*nx;p.vy+=k*ny;q.vx-=k*nx;q.vy-=k*ny}}}
+  for(const b of balls){
+   const ex=(b.x-CX)/A,ey=(b.y-CY)/B,e=Math.hypot(ex,ey);
+   if(e>1){b.x=CX+ex/e*A;b.y=CY+ey/e*B;let nx=ex/A,ny=ey/B;const l=Math.hypot(nx,ny);nx/=l;ny/=l;const v=b.vx*nx+b.vy*ny;if(v>0){b.vx-=1.4*v*nx;b.vy-=1.4*v*ny}}
+   if(b.y>FLOOR){b.y=FLOOR;if(b.vy>0)b.vy*=-.35;b.vx*=.96}}}};
+const loop=t=>{acc=Math.min(acc+t-last,50);last=t;while(acc>=8){step();acc-=8}balls.forEach(place);
+ if(spin||t<quiet)requestAnimationFrame(loop);else running=false};
+const wake=()=>{
+ if(calm.matches){for(let i=0;i<900;i++)step();balls.forEach(place);return}
+ quiet=performance.now()+4000;if(!running){running=true;last=performance.now();requestAnimationFrame(loop)}};
+
+const fill=()=>{balls=START.map(([c,x,y])=>{const el=$(c),b={c,el,x,y,vx:0,vy:0,a:0,pace:.75+Math.random()*.5};place(b);return b})};
+const slideIn=async()=>{
+ const far=innerWidth/2+rig.offsetWidth;
+ move(rig,{transform:[`translateX(${-far}px) rotate(-5deg)`,'translateX(1.5%) rotate(3deg)','none']},{duration:1000,easing:'cubic-bezier(.2,.7,.3,1)'});
+ await wait(620);balls.forEach(b=>{b.vx+=6+Math.random()*7;b.vy-=2+Math.random()*4});wake();await wait(400)};
+
+// The order the gumballs pop out in, with the colours of the droplets and the name of what is inside.
+const ORDER=[
+ ['blue','#adf0ff','#3dd6fa','About me'],
+ ['purple','#cbc6ff','#877fd1','Project experience'],
+ ['green','#dafac7','#93e560','Softwares'],
+ ['red','#ffbab7','#cb6d7a','Contact'],
+ ['yellow','#ffe1af','#deaa54','Table of content']];
+let open=null; // the gumball whose information is showing
+let choosing=false; // true once all five have been out: from then on visitors pick the colour
+
+const clear=async()=>{
+ if(!open)return;
+ const s=$('splat-'+open.c);open=null;
+ const f=move(s,{transform:['none','scale(1.05)','scale(.2)'],opacity:[1,1,0]},{duration:380,easing:'ease-in',fill:'forwards'});
+ await wait(380);s.classList.remove('show','read');f?.cancel()};
+
+// One click: spin, the next gumball pops out, grows while it slides right, then bursts into its information.
+// With a colour given (from the colour bar) that gumball comes out; otherwise the next one in the order.
+const turn=async pick=>{
+ if(busy||!balls.length)return;
+ busy=true;picker.classList.add('off');machine.setAttribute('aria-disabled',true);back.hidden=true;
+ const[c,fill,line,name]=ORDER.find(([c])=>pick?c===pick:balls.some(b=>b.c===c)),big=$('big-'+c),splat=$('splat-'+c);
+ slide.style.setProperty('--fill',fill);slide.style.setProperty('--line',line);
+ clear();
+ move($('knob'),{transform:['none','translateY(14px)','none']},{duration:320});
+ move(rig,{transform:['none','rotate(-1.2deg)','rotate(1.2deg)','rotate(-.8deg)','none']},{duration:420,iterations:3});
+ spin=!calm.matches;wake();await wait(1400);spin=false;await wait(600);
+
+ const b=balls.find(o=>o.c===c);
+ balls=balls.filter(o=>o!==b);$('balls').append(b.el);wake();
+ const sink=move(b.el,{transform:[at(b.x,b.y,1,b.a),at(827,1090,.7,b.a),at(827,1150,0,b.a)]},{duration:450,easing:'ease-in',fill:'forwards'});
+ await wait(620);
+ const[x,y]=tall.matches?[827,1810]:[1330,1620],mid=(827+x)/2;
+ $('out').append(b.el);sink?.cancel();b.el.style.transform=at(x,y,1,360);
+ move(b.el,[{transform:at(827,1530,.35),easing:'ease-in'},{transform:at(827,1590,.8),offset:.2,easing:'ease-in'},{transform:at((827+mid)/2,y,1,60),offset:.42,easing:'ease-out'},{transform:at(mid,y-110,1,150),offset:.62,easing:'ease-in'},{transform:at((mid+x)/2,y,1,250),offset:.8,easing:'ease-out'},{transform:at(x,y,1,360)}],{duration:1300});
+ await wait(1450);
+
+ // hand over to the large gumball, starting exactly where the small one lies
+ const from=b.el.getBoundingClientRect(),to=big.getBoundingClientRect(),s=from.width/to.width;
+ const dx=from.left+from.width/2-to.left-to.width/2,dy=from.top+from.height/2-to.top-to.height/2;
+ b.el.style.visibility='hidden';slide.classList.remove('choose');slide.classList.add('two');big.classList.add('show');
+ move(big,{transform:[`translate(${dx}px,${dy}px) scale(${s})`,`translate(${dx*.4}px,${dy*.2-to.height*.12}px) scale(${s+(1-s)*.6})`,'none']},{duration:1300,easing:'cubic-bezier(.4,0,.3,1)'});
+ await wait(1600);
+
+ // swell, then burst
+ move(big,[{transform:'none'},{transform:'scale(1.1,.94)',offset:.25},{transform:'scale(.95,1.1)',offset:.5},{transform:'scale(1.06)',offset:.7},{transform:'scale(1.35)'}],{duration:750,easing:'ease-in-out'});
+ await wait(730);
+ big.classList.remove('show');splat.classList.add('show');
+ move(splat,[{transform:'scale(.42) rotate(-10deg)',easing:'cubic-bezier(.1,.8,.3,1)'},{transform:'scale(1.1) rotate(2deg)',offset:.45,easing:'ease-in-out'},{transform:'scale(.97)',offset:.72,easing:'ease-in-out'},{transform:'none'}],{duration:700});
+ const r=to.width;
+ document.querySelectorAll('.drop').forEach((d,i,a)=>{const w=i/a.length*2*Math.PI+.3,l=r*(1.15+(i%3)*.22),X=Math.cos(w)*l,Y=Math.sin(w)*l;
+  move(d,[{transform:'none',opacity:1,easing:'cubic-bezier(.1,.7,.4,1)'},{transform:`translate(${X}px,${Y}px)`,opacity:1,offset:.6,easing:'ease-in'},{transform:`translate(${X*1.05}px,${Y+r*.5}px) scale(.2)`,opacity:0}],{duration:950})});
+ await wait(550);
+ splat.classList.add('read');$('say').textContent=name;open=b;await wait(500);
+ const empty=!balls.length;
+ none.classList.toggle('on',empty);next.hidden=!empty;back.hidden=empty;
+ if(empty)next.focus({preventScroll:true});else if(choosing)back.focus({preventScroll:true});else machine.removeAttribute('aria-disabled');
+ busy=false};
+
+// BACK: the gumball you just opened drops back into the machine, on slide one or on the choose color screen
+const goBack=async()=>{
+ if(busy||!open)return;busy=true;back.hidden=true;
+ const b=open;await clear();slide.classList.remove('two');if(choosing){slide.classList.add('choose');picker.classList.remove('off')}
+ $('balls').append(b.el);b.el.style.visibility='';Object.assign(b,{x:827,y:520,vx:2,vy:0,a:0});balls.push(b);place(b);wake();
+ await wait(1100);(choosing?picker.querySelector(`[data-c=${b.c}]`):machine).focus({preventScroll:true});busy=false};
+
+// NEXT, once the machine is empty: it slides away and a full one slides in on the choose color screen
+const refill=async()=>{
+ if(busy)return;busy=true;next.hidden=true;clear();
+ const f=move(rig,{transform:['none','translateX(3%) rotate(2deg)',`translateX(${-innerWidth}px) rotate(-5deg)`]},{duration:700,easing:'cubic-bezier(.6,0,.8,.5)',fill:'forwards'});
+ await wait(720);
+ choosing=true;rig.style.transition='none';slide.classList.remove('two');slide.classList.add('choose');none.classList.remove('on');
+ START.forEach(([c])=>{$('balls').append($(c));$(c).style.visibility=''});fill();
+ rig.offsetWidth;f?.cancel();await slideIn();rig.style.transition='';
+ picker.classList.remove('off');busy=false};
+
+// the blue focus outline is only for people using a keyboard
+for(const e of['keydown','pointerdown'])addEventListener(e,()=>document.documentElement.classList.toggle('keys',e==='keydown'),true);
+machine.addEventListener('click',()=>{
+ if(!choosing)turn();
+ else if(!busy&&!open)move($('bar'),{transform:['none','scale(1.08)','none','scale(1.08)','none']},{duration:600})}); // points at the colour bar
+$('bar').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)turn(b.dataset.c)});
+back.addEventListener('click',goBack);next.addEventListener('click',refill);
+// NEXT on the choose color screen, and BACK from the next slide
+let opener=$('onward'); // what took the visitor to the cards; BACK returns there
+const show2=on=>{$('slide2').classList.toggle('on',on);$('slide2').inert=!on;slide.inert=on;(on?$('back2'):opener).focus({preventScroll:true})};
+$('onward').addEventListener('click',()=>{if(!busy){opener=$('onward');show2(true)}});
+// A card is the cover of a folded sheet: it moves to the middle and opens in half. BACK folds it up again.
+let page=null,from=null,turning=false;
+const unfold=shut=>{
+ const sheet=page.firstElementChild,flap=sheet.querySelector('.a'),half=sheet.querySelector('.b'),cover=sheet.querySelector('.cover'),
+  s=getComputedStyle(from),c=from.getBoundingClientRect(),p=page.getBoundingClientRect(),w=half.offsetWidth,h=half.offsetHeight,
+  big=s.scale==='none'?1:+s.scale,sx=from.offsetWidth*big/w,sy=from.offsetHeight*big/h,
+  x=c.left+c.width/2-(p.left+(tall.matches?w/2:w*1.5)),y=c.top+c.height/2-(p.top+(tall.matches?h*1.5:h/2)),
+  o={duration:shut?1000:1300,direction:shut?'reverse':'normal',fill:'backwards'},
+  ease='cubic-bezier(.4,0,.2,1)',R=tall.matches?'rotateX(-180deg)':'rotateY(180deg)',R0=tall.matches?'rotateX(0deg)':'rotateY(0deg)',r=parseFloat(s.borderRadius),
+  // corners in the order top left, top right, bottom right, bottom left; 1 = outside corner, 0 = on the fold
+  A=tall.matches?[1,1,0,0]:[1,0,0,1],B=tall.matches?[0,0,1,1]:[0,1,1,0],
+  round=(side,h,v,fold)=>[h,v].map(n=>side.map(o=>`${o?n:n*fold}px`).join(' ')).join(' / '),
+  corners=side=>[{borderRadius:round(side,r*big/sx,r*big/sy,1),easing:ease},{borderRadius:round(side,r,r,1),offset:.4},{borderRadius:round(side,r,r,0),offset:.65},{borderRadius:round(side,r,r,0)}];
+ cover.style.background=s.backgroundImage;
+ move(flap,[{transform:R},{transform:R,offset:.4,easing:ease},{transform:R0}],o);
+ move(cover.firstElementChild,[{transform:`scaleY(${sx/sy})`,easing:ease},{transform:'none',offset:.4},{transform:'none'}],o);
+ move(cover,corners(B),o); // the cover is seen from behind, so its sides are mirrored
+ for(const e of flap.querySelectorAll(':scope>img'))move(e,corners(A),o);
+ for(const e of half.querySelectorAll(':scope>img'))move(e,corners(B),o);
+ return move(sheet,[{transform:`translate(${x}px,${y}px) rotate(${s.rotate==='none'?'0deg':s.rotate}) scale(${sx},${sy})`,easing:ease},
+  {transform:`translate(${tall.matches?0:-w/2}px,${tall.matches?-h/2:0}px) rotate(0deg) scale(1,1)`,offset:.4,easing:ease},
+  {transform:'translate(0px,0px) rotate(0deg) scale(1,1)'}],o)?.finished};
+const openPage=async c=>{
+ if(turning||page||!c.dataset.page)return;
+ turning=true;from=c;page=$(c.dataset.page);
+ // have the pictures ready before the paper opens (but never keep the visitor waiting long)
+ await Promise.race([Promise.all([...page.querySelectorAll('img')].filter(i=>i.offsetWidth).map(i=>i.decode().catch(()=>{}))),wait(400)]);
+ page.classList.add('show','turning');
+ const done=unfold(false);c.classList.add('out');$('slide2').classList.add('open',page.id);
+ $('back2').focus({preventScroll:true});await done;page.classList.remove('turning');turning=false};
+const shutPage=async()=>{
+ if(turning)return;
+ turning=true;page.classList.add('turning');const done=unfold(true);$('slide2').classList.remove('open',page.id);await done;
+ page.classList.remove('show','turning');from.classList.remove('out');page=null;from.focus({preventScroll:true});turning=false};
+for(const c of document.querySelectorAll('.card'))c.addEventListener('click',()=>openPage(c));
+// Table of content: slide over to the cards, then open the chosen one
+for(const b of document.querySelectorAll('[data-card]'))b.addEventListener('click',async()=>{
+ if(busy||page||$('slide2').classList.contains('on'))return;
+ const c=$(b.dataset.card);opener=b;$('buddy').className=c.dataset.star;show2(true);await wait(800);
+ if($('slide2').classList.contains('on'))openPage(c)});
+$('back2').addEventListener('click',()=>{if(page)shutPage();else show2(false)});
+// the blue star moves to the card you point at
+for(const c of document.querySelectorAll('.card'))for(const e of ['pointerenter','focus'])c.addEventListener(e,()=>{$('buddy').className=c.dataset.star});
+// Help for visitors who are stuck: 6 seconds without a click on the first screen, 12 while they may be reading
+let lastClick=Date.now();
+const hint=$('hint'),awake=()=>{lastClick=Date.now();hint.classList.remove('on')};
+for(const e of ['pointerdown','keydown'])addEventListener(e,awake,true);
+setInterval(()=>{
+ if(busy||choosing||$('slide2').classList.contains('on')||document.hidden)return awake();
+ if(hint.classList.contains('on')||Date.now()-lastClick<(slide.classList.contains('two')?12000:6000))return;
+ hint.textContent=balls.length?'Click the gumball machine':'Click NEXT';hint.classList.add('on')},400);
+// a small wobble now and then while there are gumballs left, so people know to click
+setInterval(()=>{if(!busy&&!choosing&&balls.length)move(rig,{transform:['none','rotate(-1.5deg)','rotate(1.5deg)','rotate(-1deg)','none']},{duration:500})},5000);
+fill();slideIn().then(()=>busy=false);
+}
+</script>
+</body></html>

@@ -107,15 +107,6 @@ h1{transition:opacity .5s,transform .7s}
 .open .sparkle.l{left:11.5%;top:11.2%}.open .sparkle.r{left:92.5%;top:88.8%}.open.page-merchs .sparkle.l{left:11.2%;top:62.4%}.open.page-merchs .sparkle.r{left:89.7%;top:23%}.open.page-tarot .sparkle.l{left:9.2%;top:69%}.open.page-tarot .sparkle.r{left:91.3%;top:28%}
 #slide2:not(.on) .sparkle{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#slide2,.card,#buddy{transition:none}.sparkle{animation:none;transition:none}}
-/* music: a round button, and YouTube's own small player, which has to stay visible while it plays */
-#music{position:fixed;z-index:5;right:16px;bottom:16px;width:48px;height:48px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer;touch-action:manipulation}
-#music:hover{background:#355c9f}
-#music svg{display:block;width:26px;height:26px;margin:auto}
-#music[aria-pressed=true] .slash{display:none}
-#player{position:fixed;z-index:4;left:6px;bottom:6px;width:200px;height:200px;border-radius:14px;overflow:hidden;background:#000}
-#player[hidden]{display:none}
-@media(min-aspect-ratio:1/1){body:has(#player:not([hidden])) :is(#back,#next){left:max(19.5%,290px)}body:has(#player:not([hidden])) .page{left:max(51%,calc(214px + var(--k)*36.75))}} /* clear of the player */
-#player iframe{display:block;width:100%;height:100%;border:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* phones and tall windows: lettering above, machine below */
 @media(max-aspect-ratio:1/1){
@@ -142,7 +133,6 @@ h1{transition:opacity .5s,transform .7s}
  .sheet{flex-direction:column;transform-origin:50% 75%}.half{width:100%}.a{transform-origin:50% 100%}
  .half>.phone{display:block}.half>.wide{display:none}
  .b>img{left:0;width:100%}.cover{transform:rotateX(180deg) translateZ(1px)}
- #music{right:auto;left:50%;translate:-50% 0;top:14px;bottom:auto}
  .slide{background:radial-gradient(circle at 50% 55%,#ffe89a 0,#fff0bd 24%,#fff 60%)}
 }
 </style></head>
@@ -195,8 +185,6 @@ h1{transition:opacity .5s,transform .7s}
   <img id="buddy" src="img/star-dotted.png" alt="">
  </div>
  <button class="pill" id="back2" type="button">BACK</button></section>
-<div id="player" hidden></div>
-<button id="music" type="button" aria-pressed="false" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path class="slash" d="M3 3l18 18"/></svg></button>
 <script>
 {
 const $=i=>document.getElementById(i),rig=$('rig'),art=$('art'),machine=$('machine'),slide=$('slide1'),back=$('back'),next=$('next'),none=$('none'),picker=$('picker');
@@ -378,20 +366,6 @@ setInterval(()=>{
  if(busy||choosing||$('slide2').classList.contains('on')||document.hidden)return awake();
  if(hint.classList.contains('on')||Date.now()-lastClick<(slide.classList.contains('two')?12000:6000))return;
  hint.textContent=balls.length?'Click the gumball machine':'Click NEXT';hint.classList.add('on')},400);
-// Music, played by YouTube. Nothing is loaded from YouTube until the music is first turned on.
-const SONG='69JQF1ltXfM',YT='https://www.youtube-nocookie.com',music=$('music'),player=$('player');
-let tube=null;
-const tell=(func,...args)=>tube.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),YT);
-const play=on=>{
- if(on===(music.getAttribute('aria-pressed')==='true'))return;
- music.setAttribute('aria-pressed',on);player.hidden=!on;
- if(tube)return tell(on?'playVideo':'pauseVideo');
- tube=document.createElement('iframe');tube.title='Music: CORTIS, JoyRide (instrumental)';tube.allow='autoplay; encrypted-media';tube.referrerPolicy='strict-origin-when-cross-origin';
- tube.src=`${YT}/embed/${SONG}?autoplay=1&loop=1&playlist=${SONG}&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
- tube.onload=()=>tube.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),YT);
- const ready=e=>{if(e.source===tube.contentWindow&&e.origin===YT){removeEventListener('message',ready);tell('setVolume',40);if(player.hidden)tell('pauseVideo')}};
- addEventListener('message',ready);player.append(tube)};
-music.addEventListener('click',()=>play(music.getAttribute('aria-pressed')!=='true'));
 // a small wobble now and then while there are gumballs left, so people know to click
 setInterval(()=>{if(!busy&&!choosing&&balls.length)move(rig,{transform:['none','rotate(-1.5deg)','rotate(1.5deg)','rotate(-1deg)','none']},{duration:500})},5000);
 fill();slideIn().then(()=>busy=false);

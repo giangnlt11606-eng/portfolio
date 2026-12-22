@@ -380,7 +380,7 @@ setInterval(()=>{
  hint.textContent=balls.length?'Click the gumball machine':'Click NEXT';hint.classList.add('on')},400);
 // Music, played by YouTube. Nothing is loaded from YouTube until the music is first turned on.
 const SONG='69JQF1ltXfM',YT='https://www.youtube-nocookie.com',music=$('music'),player=$('player');
-let tube=null,chosen=false; // chosen: the visitor has used the music button
+let tube=null;
 const tell=(func,...args)=>tube.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),YT);
 const play=on=>{
  if(on===(music.getAttribute('aria-pressed')==='true'))return;
@@ -391,9 +391,7 @@ const play=on=>{
  tube.onload=()=>tube.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),YT);
  const ready=e=>{if(e.source===tube.contentWindow&&e.origin===YT){removeEventListener('message',ready);tell('setVolume',40);if(player.hidden)tell('pauseVideo')}};
  addEventListener('message',ready);player.append(tube)};
-music.addEventListener('click',()=>{chosen=true;play(music.getAttribute('aria-pressed')!=='true')});
-// On computers it starts with the first turn of the machine; on phones the player would cover the text, so visitors turn it on
-machine.addEventListener('click',()=>{if(!chosen&&!tall.matches&&innerWidth>=900){chosen=true;play(true)}});
+music.addEventListener('click',()=>play(music.getAttribute('aria-pressed')!=='true'));
 // a small wobble now and then while there are gumballs left, so people know to click
 setInterval(()=>{if(!busy&&!choosing&&balls.length)move(rig,{transform:['none','rotate(-1.5deg)','rotate(1.5deg)','rotate(-1deg)','none']},{duration:500})},5000);
 fill();slideIn().then(()=>busy=false);
